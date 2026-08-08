@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>দর্শনীয় স্থানসমূহ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body { background-color: #0f172a; color: #f8fafc; padding: 30px; }
+    .back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: #0284c7; color: white; text-decoration: none; border-radius: 8px; margin-bottom: 25px; font-weight: bold; transition: 0.3s; }
+    .back-btn:hover { background: #0369a1; }
+    h1 { font-size: 36px; color: #38bdf8; margin-bottom: 10px; }
+    p.intro { font-size: 18px; color: #94a3b8; margin-bottom: 30px; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+    .card { background: #1e293b; border-radius: 16px; overflow: hidden; border: 1px solid #334155; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; }
+    .card:hover { transform: translateY(-8px); box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+    .card img { width: 100%; height: 200px; object-fit: cover; }
+    .card-info { padding: 20px; }
+    .card-info h3 { font-size: 20px; color: #f1f5f9; margin-bottom: 8px; }
+    .card-info p { font-size: 14px; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+
+  <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> হোমে ফিরে যান</a>
+
+  <h1 id="district-title">অঞ্চলের স্থানসমূহ</h1>
+  <p class="intro" id="district-desc">নিচের স্থানটি নির্বাচন করে দেখুন।</p>
+
+  <div class="gallery" id="places-gallery"></div>
+
+  <script>
+    const districtData = {
+      chattogram: {
+        title: "চট্টগ্রাম অঞ্চলের সুন্দর স্থানসমূহ",
+        desc: "চট্টগ্রাম, নোয়াখালী ও আশেপাশের দর্শনীয় স্থান।",
+        places: [
+          { id: "nijhum_dwip", name: "নিঝুম দ্বীপ (নোয়াখালী)", image: "images/nijhum_dwip.jpg", desc: "চিত্রা হরিণ ও শান্ত নদীর মোহনার সুন্দর দ্বীপ।" },
+          { id: "sitakunda", name: "সীতাকুণ্ড চন্দ্রনাথ পাহাড়", image: "images/sitakunda.jpg", desc: "পাহাড় ট্র্যাকিং ও প্রাকৃতিক দৃশ্য।" },
+          { id: "patenga", name: "পতেঙ্গা সমুদ্র সৈকত", image: "images/patenga.jpg", desc: "চট্টগ্রাম শহরের জনপ্রিয় সূর্যাস্ত দেখার স্থান।" }
+        ]
+      },
+      coxs_bazar: {
+        title: "কক্সবাজার অঞ্চলের স্থানসমূহ",
+        desc: "সমুদ্র সৈকত, প্রবাল দ্বীপ ও পাহাড়ের অপূর্ব সৌন্দর্য।",
+        places: [
+          { id: "inani", name: "ইনানী বিচ", image: "images/inani.jpg", desc: "প্রবাল পাথর ও শান্ত স্বচ্ছ পানির সৈকত।" },
+          { id: "saint_martin", name: "সেন্টমার্টিন দ্বীপ", image: "images/saint_martin.jpg", desc: "বাংলাদেশের একমাত্র প্রবাল দ্বীপ।" },
+          { id: "moheshkhali", name: "মহেশখালী দ্বীপ", image: "images/moheshkhali.jpg", desc: "পাহাড় ও মিষ্টি পানের জন্য বিখ্যাত।" }
+        ]
+      },
+      sylhet: {
+        title: "সিলেট অঞ্চলের স্থানসমূহ",
+        desc: "সবুজ প্রকৃতি, ঝরনা ও হাওড়ের প্রাকৃতিক রূপ।",
+        places: [
+          { id: "ratargul", name: "রাতারগুল সোয়াম্প ফরেস্ট", image: "images/ratargul.jpg", desc: "বাংলাদেশের একমাত্র জলমগ্ন বন।" },
+          { id: "jaflong", name: "জাফলং", image: "images/jaflong.jpg", desc: "পাহাড়ি নদী ও পাথরের নদী।" },
+          { id: "bichanakandi", name: "বিছানাকান্দি", image: "images/bichanakandi.jpg", desc: "মেঘ-পাহাড়ের কোল ঘেঁষে বয়ে যাওয়া শীতল পানির ধারা।" }
+        ]
+      },
+      bandarban: {
+        title: "বান্দরবান অঞ্চলের স্থানসমূহ",
+        desc: "উঁচু উঁচু পাহাড়ি চূড়া ও খুমের অ্যাডভেঞ্চার।",
+        places: [
+          { id: "nilgiri", name: "নীলগিরি", image: "images/nilgiri.jpg", desc: "মেঘের দেশে নিজেকে হারিয়ে ফেলার জায়গা।" },
+          { id: "debotakhum", name: "দেবতাকুম", image: "images/debotakhum.jpg", desc: "পাহাড়ের খাঁজে লুকানো এক সুন্দর খুম।" },
+          { id: "boga_lake", name: "বগা লেক", image: "images/boga_lake.jpg", desc: "পাহাড়ের চূড়ায় রহস্যময় ও প্রাকৃতিক হৃদ।" }
+        ]
+      },
+      sundarbans: {
+        title: "সুন্দরবন অঞ্চলের স্থানসমূহ",
+        desc: "বন, ম্যানগ্রোভ ও বন্যপ্রাণীর মেলবন্ধন।",
+        places: [
+          { id: "karamjal", name: "করমজল", image: "images/karamjal.jpg", desc: "সুন্দরবনের প্রবেশদ্বার ও হরিণ কেন্দ্র।" },
+          { id: "kotka", name: "কটকা বিচ", image: "images/kotka.jpg", desc: "বনের গহীনে সুন্দর নিরিবিলি সমুদ্র সৈকত।" }
+        ]
+      },
+      sreemangal: {
+        title: "শ্রীমঙ্গল অঞ্চলের স্থানসমূহ",
+        desc: "চা বাগান ও রেইনফরেস্টের প্রশান্তি।",
+        places: [
+          { id: "lawachara", name: "লাউয়াছড়া জাতীয় উদ্যান", image: "images/lawachara.jpg", desc: "সবুজ ও ঘেরা ঘন রেইনফরেস্ট।" },
+          { id: "madhabkunda", name: "মাধবকুণ্ড ঝরনা", image: "images/madhabkunda.jpg", desc: "পাহাড় থেকে ঝরে পড়া মনোরম ঝরনা।" }
+        ]
+      }
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const selectedDistrict = urlParams.get('id') || 'chattogram';
+    const data = districtData[selectedDistrict] || districtData['chattogram'];
+
+    document.getElementById('district-title').innerText = data.title;
+    document.getElementById('district-desc').innerText = data.desc;
+
+    const gallery = document.getElementById('places-gallery');
+    data.places.forEach(place => {
+      gallery.innerHTML += `
+        <div class="card" onclick="goToArticle('${place.id}')">
+          <img src="${place.image}" alt="${place.name}">
+          <div class="card-info">
+            <h3>${place.name}</h3>
+            <p>${place.desc}</p>
+          </div>
+        </div>
+      `;
+    });
+
+    function goToArticle(articleId) {
+      window.location.href = `article.html?id=${articleId}`;
+    }
+  </script>
+</body>
+</html>

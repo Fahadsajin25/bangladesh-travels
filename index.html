@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Beautiful Bangladesh</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <div class="slide">
+      
+      <!-- 1. Chattogram -->
+      <div class="item" style="background-image: url('images/chattogram.jpg');">
+        <div class="content">
+          <div class="name">চট্টগ্রাম</div>
+          <div class="des">পাহাড়, সমুদ্র ও সুন্দর সব জেলার প্রাকৃতিক সৌন্দর্যের লীলাভূমি।</div>
+          <button onclick="goToDistrict('chattogram')">See More</button>
+        </div>
+      </div>
+
+      <!-- 2. Cox's Bazar -->
+      <div class="item" style="background-image: url('images/coxs_bazar.jpg');">
+        <div class="content">
+          <div class="name">কক্সবাজার</div>
+          <div class="des">বিশ্বের দীর্ঘতম প্রাকৃতিক বালুকাময় সমুদ্র সৈকত ও দ্বীপের মেলবন্ধন।</div>
+          <button onclick="goToDistrict('coxs_bazar')">See More</button>
+        </div>
+      </div>
+
+      <!-- 3. Sylhet -->
+      <div class="item" style="background-image: url('images/sylhet.jpg');">
+        <div class="content">
+          <div class="name">সিলেট</div>
+          <div class="des">চা বাগান, হাওর এবং মেঘ-পাহাড়ের অপরূপ সৌন্দর্য।</div>
+          <button onclick="goToDistrict('sylhet')">See More</button>
+        </div>
+      </div>
+
+      <!-- 4. Bandarban -->
+      <div class="item" style="background-image: url('images/bandarban.jpg');">
+        <div class="content">
+          <div class="name">বান্দরবান</div>
+          <div class="des">মেঘ ছোঁয়া পাহাড় আর রোমাঞ্চকর ট্র্যাকিং ট্রেইল।</div>
+          <button onclick="goToDistrict('bandarban')">See More</button>
+        </div>
+      </div>
+
+      <!-- 5. Sundarbans -->
+      <div class="item" style="background-image: url('images/sundarbans.jpg');">
+        <div class="content">
+          <div class="name">সুন্দরবন</div>
+          <div class="des">বিশ্বের বিশালতম ম্যানগ্রোভ বন ও রয়্যাল বেঙ্গল টাইগারের আবাসস্থল।</div>
+          <button onclick="goToDistrict('sundarbans')">See More</button>
+        </div>
+      </div>
+
+      <!-- 6. Sreemangal -->
+      <div class="item" style="background-image: url('images/sreemangal.jpg');">
+        <div class="content">
+          <div class="name">শ্রীমঙ্গল</div>
+          <div class="des">দুটি পাতা একটি কুঁড়ির দেশ ও নিঝুম বৃষ্টিবহুল বন।</div>
+          <button onclick="goToDistrict('sreemangal')">See More</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="button">
+      <button class="prev"><i class="fa-solid fa-arrow-left"></i></button>
+      <button class="next"><i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
